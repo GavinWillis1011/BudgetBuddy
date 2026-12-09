@@ -80,24 +80,51 @@ function displayTransactions() {
     }
 
     [...transactions].reverse().forEach(transaction => {
+        function displayTransactions() {
+    const transactionList = document.getElementById("transactionList");
+    if (!transactionList) return;
+
+    transactionList.innerHTML = "";
+
+    if (transactions.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.textContent = "No transactions yet. Add one above!";
+        row.appendChild(cell);
+        transactionList.appendChild(row);
+        return;
+    }
+
+    [...transactions].reverse().forEach(transaction => {
         const row = document.createElement("tr");
 
         const dateCell = document.createElement("td");
         const descriptionCell = document.createElement("td");
         const categoryCell = document.createElement("td");
         const amountCell = document.createElement("td");
+        const actionCell = document.createElement("td");
 
         dateCell.textContent = transaction.date || "";
         descriptionCell.textContent = transaction.description || "";
         categoryCell.textContent = transaction.category || "";
         amountCell.textContent = formatMoney(Number(transaction.amount) || 0);
 
+        actionCell.textContent =
+            transaction.type === "income" ? "Deposit" : "Withdrawal";
+
         row.append(
             dateCell,
             descriptionCell,
             categoryCell,
-            amountCell
+            amountCell,
+            actionCell
         );
+
+        transactionList.appendChild(row);
+    });
+}
 
         transactionList.appendChild(row);
     });
@@ -120,6 +147,7 @@ if (transactionForm) {
 
         const newTransaction = {
             amount,
+            type,
             category,
             description,
             date

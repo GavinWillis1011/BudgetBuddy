@@ -85,20 +85,17 @@ function displayTransactions() {
         const dateCell = document.createElement("td");
         const descriptionCell = document.createElement("td");
         const categoryCell = document.createElement("td");
-        const typeCell = document.createElement("td");
         const amountCell = document.createElement("td");
 
         dateCell.textContent = transaction.date || "";
         descriptionCell.textContent = transaction.description || "";
         categoryCell.textContent = transaction.category || "";
-        typeCell.textContent = transaction.type || "";
         amountCell.textContent = formatMoney(Number(transaction.amount) || 0);
 
         row.append(
             dateCell,
             descriptionCell,
             categoryCell,
-            typeCell,
             amountCell
         );
 
@@ -123,7 +120,6 @@ if (transactionForm) {
 
         const newTransaction = {
             amount,
-            type,
             category,
             description,
             date

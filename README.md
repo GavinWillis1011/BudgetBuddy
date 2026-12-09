@@ -43,6 +43,3 @@ College-Budget-Buddy/
 └── images/
 ```
 
-## Notes
-
-This project was created as a web development final project. It is an MVP (Minimum Viable Product), so some features may be expanded in future versions.
